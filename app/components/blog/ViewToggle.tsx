@@ -8,13 +8,13 @@ export default function ViewToggle({
     onViewChange: (v: "grid" | "list") => void;
 }) {
     return (
-        <div className="flex items-center gap-1 bg-zinc-100 rounded-lg p-1 border border-zinc-200">
+        <div className="flex items-center gap-1 bg-zinc-100 rounded-lg p-1 border border-line">
             <button
                 onClick={() => onViewChange("grid")}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-all duration-200 ${
                     view === "grid"
-                        ? "bg-white text-zinc-800 shadow-sm border border-zinc-200"
-                        : "text-zinc-400 hover:text-zinc-600"
+                        ? "bg-white text-ink shadow-sm border border-line"
+                        : "text-muted hover:text-zinc-600"
                 }`}
                 aria-label="Grid view"
             >
@@ -27,8 +27,8 @@ export default function ViewToggle({
                 onClick={() => onViewChange("list")}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-all duration-200 ${
                     view === "list"
-                        ? "bg-white text-zinc-800 shadow-sm border border-zinc-200"
-                        : "text-zinc-400 hover:text-zinc-600"
+                        ? "bg-white text-ink shadow-sm border border-line"
+                        : "text-muted hover:text-zinc-600"
                 }`}
                 aria-label="List view"
             >

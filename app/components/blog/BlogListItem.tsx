@@ -14,21 +14,21 @@ export default function BlogListItem({ post }: { post: BlogPostMeta }) {
     return (
         <Link
             href={`/${post.category}/${post.slug}`}
-            className="group flex items-center gap-5 py-4 px-4 rounded-xl border border-transparent transition-all duration-200 hover:bg-zinc-50 hover:border-zinc-200"
+            className="group flex items-center gap-5 py-4 px-4 rounded-xl border border-transparent transition-all duration-200 hover:bg-paper hover:border-line"
         >
             {/* Title + Description */}
             <div className="flex-1 min-w-0">
-                <h3 className="text-base font-semibold text-zinc-900 group-hover:text-emerald-700 transition-colors truncate">
+                <h3 className="text-base font-semibold text-ink group-hover:text-accent-deep transition-colors truncate">
                     {post.title}
                 </h3>
-                <p className="text-sm text-zinc-500 mt-0.5 hidden sm:block truncate">
+                <p className="text-sm text-muted mt-0.5 hidden sm:block truncate">
                     {post.description}
                 </p>
             </div>
 
             {/* Category */}
             <div className="hidden md:block w-36 shrink-0">
-                <span className="text-xs font-medium text-zinc-500 capitalize bg-zinc-100 px-2.5 py-1 rounded-full">
+                <span className="text-xs font-medium text-muted capitalize bg-zinc-100 px-2.5 py-1 rounded-full">
                     {post.category.replace("-", " ")}
                 </span>
             </div>
@@ -47,12 +47,12 @@ export default function BlogListItem({ post }: { post: BlogPostMeta }) {
                         }}
                     />
                 </div>
-                <span className="text-xs text-zinc-500">Tarun Singh</span>
+                <span className="text-xs text-muted">Tarun Singh</span>
             </div>
 
             {/* Date */}
             <div className="hidden sm:block w-24 shrink-0 text-right">
-                <span className="text-xs text-zinc-400">{formattedDate}</span>
+                <span className="text-xs text-muted">{formattedDate}</span>
             </div>
         </Link>
     );

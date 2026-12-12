@@ -24,23 +24,23 @@ export default function BlogHeroSection({
             {/* Featured Hero Card */}
             <Link
                 href={`/${featured.category}/${featured.slug}`}
-                className="group block rounded-2xl overflow-hidden border border-zinc-100 bg-white hover:shadow-xs transition-all duration-300 p-5"
+                className="group block rounded-2xl overflow-hidden border border-line/60 bg-white hover:shadow-xs transition-all duration-300 p-5"
             >
                 <div className="grid grid-cols-1 lg:grid-cols-3">
                     {/* Left: Text Content */}
                     <div className="flex flex-col justify-center gap-5">
-                        <span className="text-xs text-zinc-400 font-medium tracking-wide">
+                        <span className="text-xs text-muted font-medium tracking-wide">
                             {featuredDate}
                         </span>
-                        <h2 className="text-2xl sm:text-3xl font-bold text-zinc-900 leading-tight group-hover:text-zinc-700 transition-colors">
+                        <h2 className="text-2xl sm:text-3xl font-bold text-ink leading-tight group-hover:text-zinc-700 transition-colors">
                             {featured.title}
                         </h2>
-                        <p className="text-sm sm:text-base text-zinc-500 leading-relaxed line-clamp-3">
+                        <p className="text-sm sm:text-base text-muted leading-relaxed line-clamp-3">
                             {featured.description}
                         </p>
                         {/* Author */}
                         <div className="flex items-center gap-2.5 mt-2">
-                            <div className="w-12 h-12 rounded-full bg-zinc-200 overflow-hidden shrink-0 ring-1 ring-zinc-200">
+                            <div className="w-12 h-12 rounded-full bg-zinc-200 overflow-hidden shrink-0 ring-1 ring-line">
                                 <Image
                                     src="/images/author/tarun_avatar.png"
                                     alt="Tarun Singh"
@@ -67,10 +67,10 @@ export default function BlogHeroSection({
                                 priority
                             />
                         ) : (
-                            <div className="absolute inset-0 bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-600" />
+                            <div className="absolute inset-0 bg-accent" />
                         )}
                         {/* Featured badge */}
-                        <span className="absolute top-4 right-4 text-xs font-semibold bg-white text-zinc-800 px-3 py-1 rounded-full shadow-sm">
+                        <span className="absolute top-4 right-4 text-xs font-semibold bg-white text-ink px-3 py-1 rounded-full shadow-sm">
                             Featured
                         </span>
                     </div>

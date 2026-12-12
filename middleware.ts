@@ -25,7 +25,7 @@ export function middleware(request: NextRequest) {
 
         // Redirect non-blog portfolio routes back to main domain
         const mainDomain = host.replace(/^blog\./, "");
-        const portfolioRoutes = ["/about"];
+        const portfolioRoutes = ["/about", "/now", "/uses", "/writing"];
         if (portfolioRoutes.includes(pathname)) {
             return NextResponse.redirect(
                 new URL(`https://${mainDomain}${pathname}`, request.url)

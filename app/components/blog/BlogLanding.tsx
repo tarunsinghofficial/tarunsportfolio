@@ -80,10 +80,10 @@ export default function BlogLanding({
                     setVisibleCount(POSTS_PER_PAGE);
                 }}
             >
-                <TabsList variant="line" className="bg-transparent flex-wrap h-auto gap-0 border-b border-zinc-200">
+                <TabsList variant="line" className="bg-transparent flex-wrap h-auto gap-0 border-b border-line">
                     <TabsTrigger
                         value="all"
-                        className="text-sm text-zinc-400 data-[state=active]:text-zinc-800 data-[state=active]:font-semibold after:bg-zinc-900"
+                        className="text-sm text-muted data-[state=active]:text-ink data-[state=active]:font-semibold after:bg-zinc-900"
                     >
                         All
                     </TabsTrigger>
@@ -91,7 +91,7 @@ export default function BlogLanding({
                         <TabsTrigger
                             key={cat}
                             value={cat}
-                            className="text-sm capitalize text-zinc-500 data-[state=active]:text-zinc-800 data-[state=active]:font-semibold after:bg-zinc-900"
+                            className="text-sm capitalize text-muted data-[state=active]:text-ink data-[state=active]:font-semibold after:bg-zinc-900"
                         >
                             {cat.replace("-", " ")}
                         </TabsTrigger>
@@ -101,7 +101,7 @@ export default function BlogLanding({
 
             {/* List header for list view */}
             {viewMode === "list" && visiblePosts.length > 0 && (
-                <div className="hidden md:flex items-center gap-6 px-4 text-xs uppercase tracking-wider text-zinc-400 border-b border-zinc-200 pb-2">
+                <div className="hidden md:flex items-center gap-6 px-4 text-xs uppercase tracking-wider text-muted border-b border-line pb-2">
                     <div className="flex-1">Title</div>
                     <div className="w-36 shrink-0">Category</div>
                     <div className="hidden lg:block w-36 shrink-0">Author</div>
@@ -118,7 +118,7 @@ export default function BlogLanding({
                         ))}
                     </div>
                 ) : (
-                    <div className="divide-y divide-zinc-100 rounded-xl border border-zinc-200 bg-white overflow-hidden">
+                    <div className="divide-y divide-line/60 rounded-xl border border-line bg-white overflow-hidden">
                         {visiblePosts.map((post) => (
                             <BlogListItem key={post.slug} post={post} />
                         ))}
@@ -127,7 +127,7 @@ export default function BlogLanding({
             ) : (
                 (isFiltering || allPosts.length === 0) ? (
                     <div className="text-center py-16">
-                        <p className="text-zinc-400 text-lg">No posts found.</p>
+                        <p className="text-muted text-lg">No posts found.</p>
                         <p className="text-zinc-300 text-sm mt-1">Try a different search or category.</p>
                     </div>
                 ) : null
@@ -138,7 +138,7 @@ export default function BlogLanding({
                 <div className="flex justify-center pt-4">
                     <button
                         onClick={() => setVisibleCount((c) => c + POSTS_PER_PAGE)}
-                        className="px-8 py-2.5 rounded-full border border-zinc-200 bg-white text-zinc-700 text-sm font-medium shadow-sm transition-all duration-200 hover:bg-zinc-50 hover:border-zinc-300 active:scale-[0.98]"
+                        className="px-8 py-2.5 rounded-full border border-line bg-white text-zinc-700 text-sm font-medium shadow-sm transition-all duration-200 hover:bg-paper hover:border-zinc-300 active:scale-[0.98]"
                     >
                         Load More
                     </button>

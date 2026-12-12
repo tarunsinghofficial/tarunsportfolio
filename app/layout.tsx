@@ -1,69 +1,55 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { profile, socials, SITE_URL } from "./content/site";
 import "./globals.css";
-import { Analytics } from "@vercel/analytics/next"
+
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
+
+const title = `${profile.name}: ${profile.role}, open source & technical writer`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || "https://devtarun.com"),
-  title: {
-    default: "Tarun Singh - Full Stack Developer",
-    template: "%s | Tarun Singh",
-  },
-  description: "Portfolio of Tarun Singh, a Full Stack Developer specializing in MERN stack, Next.js, and Cloud Architecture.",
-  keywords: ["Full Stack Developer", "Next.js", "React", "Node.js", "MERN Stack", "Cloud Architecture", "Tarun Singh", "Developer Portfolio"],
-  authors: [{ name: "Tarun Singh", url: "https://devtarun.com" }],
-  creator: "Tarun Singh",
-  publisher: "Tarun Singh",
+  metadataBase: new URL(SITE_URL),
+  title: { default: title, template: `%s | ${profile.name}` },
+  description: profile.description,
+  keywords: ["Tarun Singh", "Full-stack AI Engineer", "Full-stack Developer", "Health Catalyst", "OneBusAway", "Wayfinder", "GSoC 2026", "Technical Writer", "React", "Next.js", "SvelteKit"],
+  authors: [{ name: profile.name, url: SITE_URL }],
+  creator: profile.name,
+  alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://devtarun.com",
-    siteName: "Tarun Singh Portfolio",
-    title: "Tarun Singh - Full Stack Developer",
-    description: "Portfolio of Tarun Singh, a Full Stack Developer specializing in MERN stack, Next.js, and Cloud Architecture.",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "Tarun Singh Portfolio",
-      },
-    ],
+    url: SITE_URL,
+    siteName: profile.name,
+    title,
+    description: profile.description,
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Tarun Singh - Full Stack Developer",
-    description: "Portfolio of Tarun Singh, a Full Stack Developer specializing in MERN stack, Next.js, and Cloud Architecture.",
-    site: "@devtarun",
-    creator: "@devtarun",
-    images: ["/opengraph-image"],
-  },
+  twitter: { card: "summary_large_image", title, description: profile.description, creator: "@itsTarun24" },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
+    googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 },
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#f7f6f2" };
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  url: SITE_URL,
+  jobTitle: "Software Development Engineer",
+  worksFor: { "@type": "Organization", name: "Health Catalyst" },
+  sameAs: [socials.github, socials.linkedin, socials.x, socials.youtube],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-      </head>
-      <body className="font-sans antialiased">
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
+      <body className="bg-paper text-ink font-sans antialiased">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         {children}
         <Analytics />
       </body>

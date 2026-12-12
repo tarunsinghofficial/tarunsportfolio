@@ -1,89 +1,52 @@
 import { ImageResponse } from "next/og";
-import fs from "fs";
-import path from "path";
 
-// export const runtime = "edge";
-
-export const alt = "Tarun Singh - Full Stack Developer";
-export const size = {
-    width: 1200,
-    height: 630,
-};
-
+export const alt = "Tarun Singh: software engineer, open source, technical writer";
+export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default async function Image() {
-    // Read the logo file
-    const logoData = await fs.promises.readFile(path.join(process.cwd(), "public", "logo.png"));
-    const logoSrc = `data:image/png;base64,${logoData.toString("base64")}`;
-
-    return new ImageResponse(
-        (
-            <div
-                style={{
-                    height: "100%",
-                    width: "100%",
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    backgroundColor: "#0a0a0a",
-                    color: "white",
-                    fontFamily: "sans-serif",
-                }}
-            >
-                {/* Background Pattern */}
-                <div
-                    style={{
-                        position: "absolute",
-                        top: 0,
-                        left: 0,
-                        right: 0,
-                        bottom: 0,
-                        display: "flex",
-                        backgroundImage:
-                            "radial-gradient(circle at 25px 25px, rgba(52, 211, 153, 0.1) 2%, transparent 0%), radial-gradient(circle at 75px 75px, rgba(52, 211, 153, 0.1) 2%, transparent 0%)",
-                        backgroundSize: "100px 100px",
-                    }}
-                />
-
-                <div
-                    style={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        marginBottom: 20,
-                    }}
-                >
-                    {/* Real Logo Image */}
-                    <img
-                        src={logoSrc}
-                        width="100"
-                        height="100"
-                        style={{
-                            marginRight: 20,
-                            borderRadius: 20,
-                        }}
-                    />
-                    <div style={{ fontSize: 60, fontWeight: "bold", color: "white", display: "flex" }}>
-                        dev<span style={{ color: "#34d399" }}>tarun</span>
-                    </div>
-                </div>
-
-                <div
-                    style={{
-                        fontSize: 30,
-                        color: "#a1a1aa",
-                        textAlign: "center",
-                        maxWidth: 800,
-                    }}
-                >
-                    Full Stack Developer • Technical Writer • AI/ML Enthusiast • Open Source
-                </div>
-            </div>
-        ),
-        {
-            ...size,
-        }
-    );
+export default function Image() {
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          height: "100%",
+          width: "100%",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          padding: "64px 72px",
+          backgroundColor: "#f7f6f2",
+          color: "#16161a",
+          fontFamily: "sans-serif",
+        }}
+      >
+        <div style={{ display: "flex", fontSize: 28, fontFamily: "monospace" }}>
+          tarun@devtarun<span style={{ color: "#0b7a55" }}>:~$</span>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ display: "flex", fontSize: 112, fontWeight: 700, letterSpacing: "-0.04em", lineHeight: 1 }}>
+            Tarun Singh<span style={{ color: "#0b7a55" }}>.</span>
+          </div>
+          <div style={{ display: "flex", fontSize: 38, marginTop: 28, color: "#3a3a35", maxWidth: 1000, lineHeight: 1.3 }}>
+            Full-stack AI engineer at Health Catalyst · Founding engineer on OneBusAway Wayfinder · GSoC &apos;26
+          </div>
+        </div>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            borderTop: "2px solid #dedcd3",
+            paddingTop: 24,
+            fontSize: 26,
+            fontFamily: "monospace",
+            color: "#5e5e57",
+          }}
+        >
+          <span>devtarun.com</span>
+          <span>700+ articles · 2.5M+ reads</span>
+        </div>
+      </div>
+    ),
+    { ...size }
+  );
 }

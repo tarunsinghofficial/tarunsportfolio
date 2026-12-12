@@ -9,7 +9,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const routes = [
         "",
         "/about",
-        "/projects",
+        "/now",
+        "/uses",
+        "/writing",
     ].map((route) => ({
         url: `${baseUrl}${route}`,
         lastModified: new Date().toISOString(),

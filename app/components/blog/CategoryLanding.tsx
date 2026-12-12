@@ -28,12 +28,12 @@ export default function CategoryLanding({
                         window.location.href = `/${val}`;
                     }}
                 >
-                    <TabsList variant="line" className="bg-transparent flex-wrap h-auto gap-0 border-b border-zinc-200">
+                    <TabsList variant="line" className="bg-transparent flex-wrap h-auto gap-0 border-b border-line">
                         {categories.map((cat) => (
                             <TabsTrigger
                                 key={cat}
                                 value={cat}
-                                className="text-sm capitalize text-zinc-500 data-[state=active]:text-zinc-900 data-[state=active]:font-semibold after:bg-zinc-900"
+                                className="text-sm capitalize text-muted data-[state=active]:text-ink data-[state=active]:font-semibold after:bg-zinc-900"
                             >
                                 {cat.replace(/-/g, " ")}
                             </TabsTrigger>
@@ -45,7 +45,7 @@ export default function CategoryLanding({
 
             {/* List header for list view */}
             {viewMode === "list" && posts.length > 0 && (
-                <div className="hidden md:flex items-center gap-6 px-4 text-xs uppercase tracking-wider text-zinc-400 border-b border-zinc-200 pb-2">
+                <div className="hidden md:flex items-center gap-6 px-4 text-xs uppercase tracking-wider text-muted border-b border-line pb-2">
                     <div className="flex-1">Title</div>
                     <div className="w-36 shrink-0">Category</div>
                     <div className="hidden lg:block w-36 shrink-0">Author</div>
@@ -62,7 +62,7 @@ export default function CategoryLanding({
                         ))}
                     </div>
                 ) : (
-                    <div className="divide-y divide-zinc-100 rounded-xl border border-zinc-200 bg-white overflow-hidden">
+                    <div className="divide-y divide-line/60 rounded-xl border border-line bg-white overflow-hidden">
                         {posts.map((post) => (
                             <BlogListItem key={post.slug} post={post} />
                         ))}
@@ -70,7 +70,7 @@ export default function CategoryLanding({
                 )
             ) : (
                 <div className="text-center py-16">
-                    <p className="text-zinc-400 text-lg">No posts in this category yet.</p>
+                    <p className="text-muted text-lg">No posts in this category yet.</p>
                 </div>
             )}
         </div>
